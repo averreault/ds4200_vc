@@ -126,8 +126,9 @@ def industry_year_table(df):
 def viz4_funding_vs_deals(df):
     data = industry_year_table(df)
     legend_sel = alt.selection_point(name="scatter_pick", fields=["industry"], bind="legend")
+    # empty=True: with nothing hovered, every dot keeps its color
     hover = alt.selection_point(name="scatter_hover", fields=["industry"], on="pointerover",
-                                clear="pointerout", empty=False)
+                                clear="pointerout")
     base = alt.Chart().encode(
         x=alt.X("deal_count:Q", title="Number of funding rounds (log)", scale=alt.Scale(type="log"),
                 axis=alt.Axis(tickCount=4, format="~s")),
@@ -135,11 +136,14 @@ def viz4_funding_vs_deals(df):
                 axis=alt.Axis(tickCount=5, format="~s")),
         color=INDUSTRY_COLOR)
     trail = base.mark_line(strokeWidth=2).encode(
-        order="year:O", opacity=alt.condition(hover, alt.value(0.85), alt.value(0)))
+        order="year:O", opacity=alt.when(hover, empty=False).then(alt.value(0.85)).otherwise(alt.value(0)))
     points = base.mark_circle(stroke="#ffffff", strokeWidth=1.5).encode(
         size=alt.Size("median_round_m:Q", title="Median round ($M)", scale=alt.Scale(range=[50, 650]),
                       legend=alt.Legend(values=[1, 5, 10, 20], symbolFillColor="#bdbdbd",
                                         symbolStrokeColor="#bdbdbd")),
+        # hovered group keeps its color (and is drawn on top); every other group turns gray
+        color=alt.when(hover).then(INDUSTRY_COLOR).otherwise(alt.value("#d9d9d9")),
+        order=alt.when(hover).then(alt.value(1)).otherwise(alt.value(0)),
         opacity=alt.condition(legend_sel, alt.value(0.88), alt.value(0.08)),
         tooltip=[alt.Tooltip("industry:N", title="Industry group"), alt.Tooltip("year:O", title="Year"),
                  alt.Tooltip("total_funding_b:Q", title="Disclosed funding ($B)", format=",.2f"),
@@ -149,13 +153,13 @@ def viz4_funding_vs_deals(df):
                  alt.Tooltip("mega_rounds:Q", title="$1B+ rounds")]
     ).add_params(legend_sel, hover)
     labels = base.mark_text(dx=9, dy=-9, fontSize=10, align="left", color=INK).encode(
-        text="year:O", opacity=alt.condition(hover, alt.value(1), alt.value(0)))
+        text="year:O", opacity=alt.when(hover, empty=False).then(alt.value(1)).otherwise(alt.value(0)))
     return (alt.layer(trail, points, labels, data=data, width=330, height=330)
             .facet(column=ERA_FACET, spacing=36)
             .resolve_scale(x="independent", y="independent")
             .properties(title=alt.Title("More deals, or bigger deals?",
                                         subtitle="Each dot is one industry group in one year. Hover a dot to trace that "
-                                                 "group through both eras.")))
+                                                 "group through both eras; other groups fade to gray.")))
 
 
 # =========================================================================
