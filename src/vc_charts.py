@@ -75,23 +75,26 @@ def allocation_table(df):
 
 def viz1_allocation(df):
     data = allocation_table(df)
-    mode = alt.param(name="alloc_mode", value="Share",
-                     bind=alt.binding_radio(options=["Share", "Total"], labels=["Share of year (%)", "Total ($B)"],
+    # Default to total dollars so the chart leads with the overall trend; both panels share one y-axis.
+    mode = alt.param(name="alloc_mode", value="Total",
+                     bind=alt.binding_radio(options=["Total", "Share"], labels=["Total ($B)", "Share of year (%)"],
                                             name="Show: "))
     mega = alt.param(name="alloc_mega", value=True,
                      bind=alt.binding_checkbox(name="Include $1B+ mega-rounds "))
     legend_sel = alt.selection_point(name="alloc_pick", fields=["industry"], bind="legend")
+    version_filter = "(alloc_mega && datum.version == 'all') || (!alloc_mega && datum.version == 'no_mega')"
+    x = alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0, grid=False))
+    y_axis = alt.Axis(labelExpr="alloc_mode == 'Total' ? '$' + format(datum.value, ',.0f') + 'B'"
+                                " : format(datum.value, '.0%')", tickCount=5)
 
-    chart = (alt.Chart(data, width=360, height=320)
-             .transform_filter("(alloc_mega && datum.version == 'all') || (!alloc_mega && datum.version == 'no_mega')")
+    areas = (alt.Chart()
+             .transform_filter(version_filter)
              .transform_calculate(y0="alloc_mode == 'Total' ? datum.amount_b_y0 : datum.share_y0",
                                   y1="alloc_mode == 'Total' ? datum.amount_b_y1 : datum.share_y1")
              .mark_area(stroke="#ffffff", strokeWidth=1, interpolate="monotone")
              .encode(
-                 x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0, grid=False)),
-                 y=alt.Y("y1:Q", title=None, stack=None,
-                         axis=alt.Axis(labelExpr="alloc_mode == 'Total' ? '$' + format(datum.value, ',.0f') + 'B'"
-                                                 " : format(datum.value, '.0%')", tickCount=5)),
+                 x=x,
+                 y=alt.Y("y1:Q", title=None, stack=None, axis=y_axis),
                  y2="y0:Q",
                  color=INDUSTRY_COLOR,
                  detail="industry:N",
@@ -102,10 +105,33 @@ def viz1_allocation(df):
                           alt.Tooltip("share:Q", title="Share of year", format=".1%"),
                           alt.Tooltip("rounds:Q", title="Rounds with an amount", format=",")])
              .add_params(mode, mega, legend_sel))
-    return (chart.facet(column=ERA_FACET, spacing=36)
-            .resolve_scale(x="independent", y="independent")
+
+    # The year's total, drawn as a line over the stack (Total view only)
+    totals = (alt.Chart()
+              .transform_filter(version_filter)
+              .transform_filter("alloc_mode == 'Total'")
+              .transform_aggregate(total="sum(amount_b)", rounds="sum(rounds)", groupby=["era_label", "year"])
+              .encode(x=x, y=alt.Y("total:Q", title=None, axis=y_axis)))
+    total_line = totals.mark_line(color=INK, strokeWidth=2, interpolate="monotone",
+                                  point=alt.OverlayMarkDef(color=INK, size=28, filled=True)).encode(
+        tooltip=[alt.Tooltip("year:O", title="Year"),
+                 alt.Tooltip("total:Q", title="Total disclosed funding ($B)", format=",.1f"),
+                 alt.Tooltip("rounds:Q", title="Rounds with an amount", format=",")])
+    total_labels = (totals
+                    .transform_joinaggregate(first="min(year)", last="max(year)", groupby=["era_label"])
+                    .transform_filter("datum.year == datum.first || datum.year == datum.last")
+                    .transform_calculate(label="'$' + format(datum.total, ',.0f') + 'B'")
+                    .mark_text(dy=-11, fontSize=11, fontWeight=600, color=INK)
+                    .encode(text="label:N"))
+
+    return (alt.layer(areas, total_line, total_labels, data=data, width=360, height=320)
+            .facet(column=ERA_FACET, spacing=36)
+            .resolve_scale(x="independent")  # y is shared: same dollar scale in both eras
             .properties(title=alt.Title("Where venture money goes, then and now",
-                                        subtitle="Disclosed funding by industry group per year. Click the legend to isolate a group.")))
+                                        subtitle=["Disclosed funding per year on the same scale in both panels; the black line "
+                                                  "is each year's total.",
+                                                  "Switch to share of year to compare the industry mix. Click the legend "
+                                                  "to isolate a group."])))
 
 
 # =========================================================================
@@ -265,6 +291,8 @@ def stage_table(df):
 
 def viz5_stage_heatmap(df):
     data = stage_table(df)
+    # legend must reach the largest share in any view (rounds/dollars, with or without unlabeled rounds)
+    top = float(np.ceil(data[["share_rounds", "share_dollars"]].to_numpy().max() * 10) / 10)
     measure = alt.param(name="stage_measure", value="rounds",
                         bind=alt.binding_radio(options=["rounds", "dollars"],
                                                labels=["Share of rounds", "Share of dollars"], name="Measure: "))
@@ -278,8 +306,9 @@ def viz5_stage_heatmap(df):
                     y=alt.Y("industry:N", sort=GROUP_ORDER, title=None,
                             axis=alt.Axis(labelLimit=170, domain=False, ticks=False))))
     cells = base.mark_rect(stroke="#ffffff", strokeWidth=2, cornerRadius=3).encode(
-        color=alt.Color("value:Q", title="Share of industry", scale=alt.Scale(range=SEQ_BLUE, domain=[0, 0.6], clamp=True),
-                        legend=alt.Legend(format=".0%", orient="right", gradientLength=160)),
+        color=alt.Color("value:Q", title="Share of industry", scale=alt.Scale(range=SEQ_BLUE, domain=[0, top]),
+                        legend=alt.Legend(format=".0%", orient="right", gradientLength=160,
+                                          values=[round(v, 1) for v in np.arange(0, top + 0.01, 0.1)])),
         tooltip=[alt.Tooltip("industry:N", title="Industry group"), alt.Tooltip("stage:N", title="Stage"),
                  alt.Tooltip("share_rounds:Q", title="Share of the group's rounds", format=".1%"),
                  alt.Tooltip("share_dollars:Q", title="Share of the group's dollars", format=".1%"),
@@ -288,7 +317,7 @@ def viz5_stage_heatmap(df):
     ).add_params(measure, hide)
     text = base.mark_text(fontSize=10).encode(
         text=alt.Text("value:Q", format=".0%"),
-        color=alt.condition("datum.value > 0.33", alt.value("#ffffff"), alt.value(INK)))
+        color=alt.condition(f"datum.value > {top * 0.5}", alt.value("#ffffff"), alt.value(INK)))
     return (alt.layer(cells, text, data=data, width=330, height=250)
             .facet(column=ERA_FACET, spacing=30)
             .properties(title=alt.Title("Has the money moved later in the startup life cycle?",
@@ -324,7 +353,8 @@ def viz6_map(df):
     pick = alt.selection_point(name="map_pick", fields=["country"], empty=False, on="click",
                                clear="dblclick")
     world = alt.topo_feature(WORLD_URL, "countries")
-    color_scale = alt.Scale(type="log", domain=[0.0005, 0.7], range=SEQ_BLUE[1:], clamp=True)
+    # 0.01%–100%: covers the largest share (US, up to ~81% in some industries); smaller shares get the lightest step
+    color_scale = alt.Scale(type="log", domain=[0.0001, 1], range=SEQ_BLUE[1:], clamp=True)
 
     def one_map(era):
         wide = long[long["era"] == era].copy()
@@ -345,8 +375,9 @@ def viz6_map(df):
                                        rounds="datum['rounds|' + map_industry]")
                   .transform_filter("isValid(datum.share) && datum.share > 0")
                   .encode(color=alt.Color("share:Q", title="Share", scale=color_scale,
-                                          legend=alt.Legend(format=".1~%", values=[0.001, 0.01, 0.1, 0.5],
-                                                            gradientLength=150)),
+                                          legend=alt.Legend(values=[0.0001, 0.001, 0.01, 0.1, 1], gradientLength=170,
+                                                            labelExpr="datum.value <= 0.0001 ? '≤0.01%' : "
+                                                                      "format(datum.value, '.1~%')")),
                           stroke=alt.condition(pick, alt.value(INK), alt.value("#ffffff")),
                           strokeWidth=alt.condition(pick, alt.value(1.6), alt.value(0.5)),
                           tooltip=[alt.Tooltip("country:N", title="Country"),
