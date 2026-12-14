@@ -19,7 +19,7 @@ The project compares venture capital allocation across industries in two eras:
 | 3 | Industry → subsector treemap with zoom | D3 |
 | 4 | Funding vs. deal count: scatterplot, side by side | Altair |
 | 5 | Funding-stage mix: heatmap, side by side | Altair |
-| 6 | Geography: choropleth maps + linked top-10 bars | Altair |
+| 6 | Geography: choropleth maps + country-rank slope chart | Altair |
 
 ## Layout
 - `index.html`, `assets/` – the website (`specs.js` and `treemap_data.js` are generated)
