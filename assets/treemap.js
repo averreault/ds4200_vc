@@ -55,7 +55,7 @@
 
   // ---- draw -----------------------------------------------------------------
   function update() {
-    syncEra(); syncMetric();
+    syncEra(); syncMetric(); syncJump();
     const era = DATA.eras[state.era];
     const W = root.node().clientWidth, H = Math.max(380, Math.min(560, W * 0.58));
     const data = state.focus ? { name: "root", children: era.children.filter(c => c.name === state.focus) }
@@ -141,6 +141,15 @@
   }
 
   function zoom(name) { state.focus = name; tip.style("opacity", 0); update(); }
+
+  // jump-to-group buttons: every group is reachable, even ones too small to click in the treemap
+  function syncJump() {
+    d3.select("#treemap-jump").selectAll("button").data(DATA.groups).join("button")
+      .attr("type", "button").attr("class", "chip")
+      .classed("active", d => d === state.focus).attr("aria-pressed", d => d === state.focus)
+      .html(d => `<span class="sw" style="background:${color(d)}"></span>${d}`)
+      .on("click", (_, d) => zoom(state.focus === d ? null : d));
+  }
 
   update();
   let timer;

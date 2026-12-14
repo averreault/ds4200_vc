@@ -156,10 +156,13 @@ def viz4_funding_vs_deals(df):
     hover = alt.selection_point(name="scatter_hover", fields=["industry"], on="pointerover",
                                 clear="pointerout")
     base = alt.Chart().encode(
-        x=alt.X("deal_count:Q", title="Number of funding rounds (log)", scale=alt.Scale(type="log"),
-                axis=alt.Axis(tickCount=4, format="~s")),
-        y=alt.Y("total_funding_b:Q", title="Disclosed funding, $B (log)", scale=alt.Scale(type="log"),
-                axis=alt.Axis(tickCount=5, format="~s")),
+        # gridlines and labels only at powers of ten, so the log scale reads as 10 → 100 → 1,000
+        x=alt.X("deal_count:Q", title="Number of funding rounds (log scale)", scale=alt.Scale(type="log"),
+                axis=alt.Axis(values=[1, 10, 100, 1000, 10000], format=",", gridColor="#eeeeee")),
+        y=alt.Y("total_funding_b:Q", title="Disclosed funding (log scale, 2025 dollars)", scale=alt.Scale(type="log"),
+                axis=alt.Axis(values=[0.01, 0.1, 1, 10, 100], gridColor="#eeeeee",
+                              labelExpr="datum.value < 1 ? '$' + format(datum.value * 1000, ',.0f') + 'M'"
+                                        " : '$' + format(datum.value, ',.0f') + 'B'")),
         color=INDUSTRY_COLOR)
     trail = base.mark_line(strokeWidth=2).encode(
         order="year:O", opacity=alt.when(hover, empty=False).then(alt.value(0.85)).otherwise(alt.value(0)))
@@ -170,7 +173,7 @@ def viz4_funding_vs_deals(df):
         # hovered group keeps its color (and is drawn on top); every other group turns gray
         color=alt.when(hover).then(INDUSTRY_COLOR).otherwise(alt.value("#d9d9d9")),
         order=alt.when(hover).then(alt.value(1)).otherwise(alt.value(0)),
-        opacity=alt.condition(legend_sel, alt.value(0.88), alt.value(0.08)),
+        opacity=alt.condition(legend_sel, alt.value(0.75), alt.value(0.08)),
         tooltip=[alt.Tooltip("industry:N", title="Industry group"), alt.Tooltip("year:O", title="Year"),
                  alt.Tooltip("total_funding_b:Q", title="Disclosed funding ($B)", format=",.2f"),
                  alt.Tooltip("deal_count:Q", title="Rounds", format=","),
@@ -184,8 +187,10 @@ def viz4_funding_vs_deals(df):
             .facet(column=ERA_FACET, spacing=36)
             .resolve_scale(x="independent", y="independent")
             .properties(title=alt.Title("More deals, or bigger deals?",
-                                        subtitle="Each dot is one industry group in one year. Hover a dot to trace that "
-                                                 "group through both eras; other groups fade to gray.")))
+                                        subtitle=["Each dot is one industry group in one year. Further right = more rounds; higher = more money; "
+                                                  "bigger dot = bigger typical round.",
+                                                  "Each panel has its own scale. Hover a dot to trace that group through "
+                                                  "both eras; other groups fade to gray."])))
 
 
 # =========================================================================
@@ -261,12 +266,13 @@ def viz2_growth(df):
            .encode(x=alt.datum(0), text=alt.Text("label:N"))
            .mark_text(fontSize=11, color=INK2, align="left", dx=5))
     zero = alt.Chart().mark_rule(color=AXIS, strokeWidth=1).encode(x=alt.datum(0))
+    # x is shared, so a bar of the same length means the same growth rate in both eras
     return (alt.layer(bars, pos, neg, zero, data=data, width=330, height=260)
             .facet(column=ERA_FACET, spacing=60)
-            .resolve_scale(x="independent")
             .properties(title=alt.Title("Which industries grew, and which fell behind?",
-                                        subtitle="Compound annual growth from the first two years of each era to the last two "
-                                                 "(2-year averages smooth one-off spikes). Click a bar to highlight that group in both eras.")))
+                                        subtitle=["Average yearly growth from the first two years of each era to the last two, in 2025 dollars. "
+                                                  "Both panels share one scale.",
+                                                  "Click a bar to highlight that group in both eras."])))
 
 
 # =========================================================================
@@ -289,39 +295,91 @@ def stage_table(df):
     return _label_eras(pd.concat(frames, ignore_index=True).fillna(0))
 
 
+def stage_change_table(data):
+    """2021–2025 share minus 2005–2014 share for every industry/stage cell."""
+    keys, cols = ["industry", "stage", "version"], ["share_rounds", "share_dollars"]
+    old = data[data["era"] == ERA_OLD][keys + cols].rename(columns={c: "old_" + c for c in cols})
+    new = data[data["era"] == ERA_NEW][keys + cols].rename(columns={c: "new_" + c for c in cols})
+    out = old.merge(new, on=keys, how="outer").fillna(0)
+    for c in cols:
+        out["d_" + c] = out["new_" + c] - out["old_" + c]
+    return out
+
+
 def viz5_stage_heatmap(df):
     data = stage_table(df)
+    diff = stage_change_table(data)
     # legend must reach the largest share in any view (rounds/dollars, with or without unlabeled rounds)
     top = float(np.ceil(data[["share_rounds", "share_dollars"]].to_numpy().max() * 10) / 10)
+    dmax = float(np.ceil(np.abs(diff[["d_share_rounds", "d_share_dollars"]].to_numpy()).max() * 10) / 10)
     measure = alt.param(name="stage_measure", value="rounds",
                         bind=alt.binding_radio(options=["rounds", "dollars"],
                                                labels=["Share of rounds", "Share of dollars"], name="Measure: "))
-    hide = alt.param(name="stage_hide", value=False,
+    # unlabeled rounds are hidden by default so the darkest cells are real stages
+    hide = alt.param(name="stage_hide", value=True,
                      bind=alt.binding_checkbox(name="Hide rounds with no stage label "))
-    base = (alt.Chart()
-            .transform_filter("(stage_hide && datum.version == 'labeled') || (!stage_hide && datum.version == 'all')")
-            .transform_calculate(value="stage_measure == 'rounds' ? datum.share_rounds : datum.share_dollars")
-            .encode(x=alt.X("stage:N", sort=STAGE_ORDER, title=None,
-                            axis=alt.Axis(labelAngle=-35, labelLimit=150, domain=False, ticks=False, orient="bottom")),
-                    y=alt.Y("industry:N", sort=GROUP_ORDER, title=None,
-                            axis=alt.Axis(labelLimit=170, domain=False, ticks=False))))
-    cells = base.mark_rect(stroke="#ffffff", strokeWidth=2, cornerRadius=3).encode(
-        color=alt.Color("value:Q", title="Share of industry", scale=alt.Scale(range=SEQ_BLUE, domain=[0, top]),
-                        legend=alt.Legend(format=".0%", orient="right", gradientLength=160,
-                                          values=[round(v, 1) for v in np.arange(0, top + 0.01, 0.1)])),
+    version_filter = "(stage_hide && datum.version == 'labeled') || (!stage_hide && datum.version == 'all')"
+    x_axis = alt.Axis(labelAngle=-35, labelLimit=150, domain=False, ticks=False, orient="bottom", labelFontSize=12)
+    y = alt.Y("industry:N", sort=GROUP_ORDER, title=None,
+              axis=alt.Axis(labelLimit=170, domain=False, ticks=False, labelFontSize=12))
+    def panel(era, show_y):
+        base = (alt.Chart()
+                .transform_filter(f"datum.era == '{era}'")
+                .transform_filter(version_filter)
+                .transform_calculate(value="stage_measure == 'rounds' ? datum.share_rounds : datum.share_dollars")
+                .encode(x=alt.X("stage:N", sort=STAGE_ORDER, title=None, axis=x_axis),
+                        y=y if show_y else alt.Y("industry:N", sort=GROUP_ORDER, title=None, axis=None)))
+        cells = base.mark_rect(stroke="#ffffff", strokeWidth=2, cornerRadius=3).encode(
+            color=alt.Color("value:Q", title="Share of industry", scale=alt.Scale(range=SEQ_BLUE, domain=[0, top]),
+                            legend=alt.Legend(format=".0%", orient="bottom", direction="horizontal",
+                                              gradientLength=215,
+                                              values=[round(v, 1) for v in np.arange(0, top - 0.15, 0.2)] + [top])
+                            if show_y else None),
+            tooltip=[alt.Tooltip("industry:N", title="Industry group"), alt.Tooltip("stage:N", title="Stage"),
+                     alt.Tooltip("share_rounds:Q", title="Share of the group's rounds", format=".1%"),
+                     alt.Tooltip("share_dollars:Q", title="Share of the group's dollars", format=".1%"),
+                     alt.Tooltip("rounds:Q", title="Rounds", format=","),
+                     alt.Tooltip("dollars_b:Q", title="Disclosed funding ($B)", format=",.2f")])
+        text = base.mark_text(fontSize=11).encode(
+            text=alt.Text("value:Q", format=".0%"),
+            color=alt.condition(f"datum.value > {top * 0.5}", alt.value("#ffffff"), alt.value(INK)))
+        return alt.layer(cells, text, data=data).properties(
+            width=215, height=250, title=alt.Title(ERA_LABELS[era], fontSize=13, fontWeight=600,
+                                                   subtitle=" ", subtitleFontSize=11, offset=6))
+
+    # third panel: the change, on a diverging scale (blue = bigger share in the AI era, red = smaller)
+    dbase = (alt.Chart(diff)
+             .transform_filter(version_filter)
+             .transform_calculate(d="stage_measure == 'rounds' ? datum.d_share_rounds : datum.d_share_dollars",
+                                  label="format(datum.d * 100, '+.0f')")
+             .encode(x=alt.X("stage:N", sort=STAGE_ORDER, title=None, axis=x_axis),
+                     y=alt.Y("industry:N", sort=GROUP_ORDER, title=None, axis=None)))
+    dcells = dbase.mark_rect(stroke="#ffffff", strokeWidth=2, cornerRadius=3).encode(
+        color=alt.Color("d:Q", title="Change (percentage points)",
+                        scale=alt.Scale(domain=[-dmax, -dmax / 2, 0, dmax / 2, dmax],
+                                        range=["#b4282a", "#f19a9b", "#efefef", "#84b9f3", "#1b64be"]),
+                        legend=alt.Legend(orient="bottom", direction="horizontal", gradientLength=200,
+                                          labelExpr="format(datum.value * 100, '+.0f')")),
         tooltip=[alt.Tooltip("industry:N", title="Industry group"), alt.Tooltip("stage:N", title="Stage"),
-                 alt.Tooltip("share_rounds:Q", title="Share of the group's rounds", format=".1%"),
-                 alt.Tooltip("share_dollars:Q", title="Share of the group's dollars", format=".1%"),
-                 alt.Tooltip("rounds:Q", title="Rounds", format=","),
-                 alt.Tooltip("dollars_b:Q", title="Disclosed funding ($B)", format=",.2f")]
-    ).add_params(measure, hide)
-    text = base.mark_text(fontSize=10).encode(
-        text=alt.Text("value:Q", format=".0%"),
-        color=alt.condition(f"datum.value > {top * 0.5}", alt.value("#ffffff"), alt.value(INK)))
-    return (alt.layer(cells, text, data=data, width=330, height=250)
-            .facet(column=ERA_FACET, spacing=30)
+                 alt.Tooltip("old_share_rounds:Q", title="2005–2014 share of rounds", format=".1%"),
+                 alt.Tooltip("new_share_rounds:Q", title="2021–2025 share of rounds", format=".1%"),
+                 alt.Tooltip("old_share_dollars:Q", title="2005–2014 share of dollars", format=".1%"),
+                 alt.Tooltip("new_share_dollars:Q", title="2021–2025 share of dollars", format=".1%")])
+    dtext = dbase.mark_text(fontSize=11).encode(
+        text="label:N",
+        color=alt.condition(f"abs(datum.d) > {dmax * 0.6}", alt.value("#ffffff"), alt.value(INK)))
+    change = (alt.layer(dcells, dtext)
+              .properties(width=215, height=250,
+                          title=alt.Title("Change: 2021–2025 minus 2005–2014", fontSize=13, fontWeight=600,
+                                          subtitle="Blue = larger share in the AI era, red = smaller",
+                                          subtitleFontSize=11, offset=6)))
+
+    return (alt.hconcat(panel(ERA_OLD, True), panel(ERA_NEW, False), change, spacing=16)
+            .add_params(measure, hide)
+            .resolve_scale(color="independent")
             .properties(title=alt.Title("Has the money moved later in the startup life cycle?",
-                                        subtitle="Each row adds to 100%: how a group's rounds (or dollars) split across funding stages.")))
+                                        subtitle="Each row adds to 100%: how a group's rounds (or dollars) split across "
+                                                 "funding stages. The right panel shows the difference in percentage points.")))
 
 
 # =========================================================================
@@ -375,7 +433,8 @@ def viz6_map(df):
                                        rounds="datum['rounds|' + map_industry]")
                   .transform_filter("isValid(datum.share) && datum.share > 0")
                   .encode(color=alt.Color("share:Q", title="Share", scale=color_scale,
-                                          legend=alt.Legend(values=[0.0001, 0.001, 0.01, 0.1, 1], gradientLength=170,
+                                          legend=alt.Legend(values=[0.0001, 0.001, 0.01, 0.1, 1], gradientLength=260,
+                                                            orient="bottom", direction="horizontal",
                                                             labelExpr="datum.value <= 0.0001 ? '≤0.01%' : "
                                                                       "format(datum.value, '.1~%')")),
                           stroke=alt.condition(pick, alt.value(INK), alt.value("#ffffff")),
@@ -386,30 +445,61 @@ def viz6_map(df):
                                    alt.Tooltip("rounds:Q", title="Rounds", format=",")]))
         return (alt.layer(background, filled)
                 .project("equalEarth")
-                .properties(width=360, height=200, title=alt.Title(ERA_LABELS[era], fontSize=13)))
+                .properties(width=470, height=255, title=alt.Title(ERA_LABELS[era], fontSize=13)))
 
     maps = alt.hconcat(one_map(ERA_OLD), one_map(ERA_NEW), spacing=20)
 
-    bars_data = _label_eras(long)
-    bars = (alt.Chart(bars_data, width=330, height=230)
-            .transform_filter("datum.industry == map_industry")
-            .transform_window(rank="rank()", sort=[alt.SortField("share", order="descending")], groupby=["era"])
-            .transform_filter("datum.rank <= 10")
-            .mark_bar(cornerRadiusEnd=4, height={"band": 0.7})
-            .encode(y=alt.Y("country:N", sort="-x", title=None, axis=alt.Axis(grid=False, ticks=False, domain=False)),
-                    x=alt.X("share:Q", title="Share of era funding", axis=alt.Axis(format=".0%", tickCount=4)),
-                    color=alt.condition(pick, alt.value("#0e3d7e"), alt.value("#519ced")),
-                    tooltip=[alt.Tooltip("country:N", title="Country"),
-                             alt.Tooltip("share:Q", title="Share of era funding", format=".1%"),
-                             alt.Tooltip("amount_b:Q", title="Disclosed funding ($B)", format=",.2f"),
-                             alt.Tooltip("rounds:Q", title="Rounds", format=",")])
-            .add_params(pick)
-            .facet(column=alt.Facet("era_label:N", title=None, sort=[ERA_LABELS[e] for e in ERAS],
-                                    header=alt.Header(labelFontSize=12, labelColor=INK2, labelAnchor="start")),
-                   spacing=60)
-            .resolve_scale(y="independent")
-            .properties(title=alt.Title("Top 10 countries", fontSize=13,
-                                        subtitle="Click a bar to outline that country on both maps; double-click to clear.")))
+    # Slope chart: each country's rank in each era (top 8 in either era), labeled with its share
+    slope_data = _label_eras(long)
+    era_x = alt.X("era_label:N", title=None, sort=[ERA_LABELS[e] for e in ERAS],
+                  scale=alt.Scale(type="point", padding=0.9),
+                  axis=alt.Axis(orient="top", labelFontSize=12, labelFontWeight=600, labelColor=INK, labelAngle=0,
+                                labelLimit=320, domain=False, ticks=False, labelPadding=10))
+    ranked = (alt.Chart(slope_data)
+              .transform_filter("datum.industry == map_industry")
+              .transform_window(rank="row_number()", sort=[alt.SortField("share", order="descending")],
+                                groupby=["era"])
+              .transform_calculate(r_old=f"datum.era == '{ERA_OLD}' ? datum.rank : null",
+                                   r_new=f"datum.era == '{ERA_NEW}' ? datum.rank : null")
+              .transform_joinaggregate(best="min(rank)", ro="max(r_old)", rn="max(r_new)", n="count()",
+                                       groupby=["country"])
+              .transform_filter("datum.best <= 8 && datum.n == 2")
+              # re-rank within the countries shown so they sit evenly spaced (labels carry the actual shares)
+              .transform_window(pos="row_number()", sort=[alt.SortField("share", order="descending")],
+                                groupby=["era"])
+              .transform_calculate(p_old=f"datum.era == '{ERA_OLD}' ? datum.pos : null",
+                                   p_new=f"datum.era == '{ERA_NEW}' ? datum.pos : null")
+              .transform_joinaggregate(po="max(p_old)", pn="max(p_new)", groupby=["country"])
+              .transform_calculate(move="datum.po - datum.pn",
+                                   label="datum.country + '  ' + format(datum.share, '.1%')",
+                                   label_r="format(datum.share, '.1%') + '  ' + datum.country")
+              .encode(x=era_x,
+                      y=alt.Y("pos:Q", title=None, scale=alt.Scale(reverse=True, domainMin=1, nice=False, zero=False),
+                              axis=None),
+                      color=alt.Color("direction:N", legend=None,
+                                      scale=alt.Scale(domain=["Moved up", "Moved down", "No change"],
+                                                      range=["#1b64be", "#dc3c3d", "#9a9a9a"])),
+                      detail="country:N")
+              .transform_calculate(direction="datum.move > 0 ? 'Moved up' : datum.move < 0 ? 'Moved down' : 'No change'"))
+    slope_tip = [alt.Tooltip("country:N", title="Country"), alt.Tooltip("era_label:N", title="Era"),
+                 alt.Tooltip("rank:Q", title="Rank among all countries"),
+                 alt.Tooltip("share:Q", title="Share of era funding", format=".1%"),
+                 alt.Tooltip("amount_b:Q", title="Disclosed funding ($B)", format=",.2f"),
+                 alt.Tooltip("rounds:Q", title="Rounds", format=",")]
+    lines = ranked.mark_line(strokeCap="round").encode(
+        strokeWidth=alt.condition(pick, alt.value(4.5), alt.value(2.2)),
+        tooltip=slope_tip).add_params(pick)
+    dots = ranked.mark_circle(size=70, opacity=1).encode(tooltip=slope_tip)
+    left = ranked.transform_filter(f"datum.era == '{ERA_OLD}'").mark_text(align="right", dx=-10, fontSize=12).encode(
+        text="label:N", color=alt.value(INK))
+    right = ranked.transform_filter(f"datum.era == '{ERA_NEW}'").mark_text(align="left", dx=10, fontSize=12).encode(
+        text="label_r:N", color=alt.value(INK))
+    bars = (alt.layer(lines, dots, left, right)
+            .properties(width=620, height=330,
+                        title=alt.Title("How the country rankings changed", fontSize=13,
+                                        subtitle="Top 8 countries in either era for the selected industry; "
+                                                 "blue = moved up, red = moved down. Click a line to outline "
+                                                 "that country on both maps; double-click to clear.")))
 
     return (alt.vconcat(maps, bars, spacing=28)
             .add_params(industry)

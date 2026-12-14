@@ -141,3 +141,20 @@ footer div { max-width: 1080px; margin: 0 auto; padding: 22px 24px; font-size: 1
   .card { padding: 16px 12px 12px; }
   .hero .lede { font-size: 17px; }
 }
+
+/* treemap jump-to-group chips */
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 13px; }
+.jump .lbl { font-weight: 600; margin-right: 4px; font-size: 14px; }
+.chip { font: 13px var(--font); display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border: 1px solid #d6d6d2; border-radius: 999px; background: #fff; color: var(--ink-2); cursor: pointer; }
+.chip:hover { border-color: #9a9a9a; color: var(--ink); }
+.chip.active { border-color: var(--ink); color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--ink); }
+.chip .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* glossary, scope notes, headline takeaways */
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 18px; margin: 10px 0 18px; }
+.glossary div { border-top: 1px solid var(--rule); padding-top: 8px; }
+.glossary dt { font-weight: 600; font-size: 15px; }
+.glossary dd { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+.scope { font-size: 13px; color: var(--ink-2); background: var(--accent-soft); border: 1px dashed var(--rule); border-radius: 6px; padding: 6px 10px; margin: 0 0 10px; }
+.takeaway .headline { font-weight: 650; font-size: 17px; color: var(--ink); }

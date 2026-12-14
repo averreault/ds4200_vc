@@ -12,104 +12,104 @@
     2005,
     2014
    ],
-   "funding_b": 538.229714678,
+   "funding_b": 777.6687735568729,
    "pct_no_amount": 0.17506686369576102,
-   "median_round_m": 1.7084125,
+   "median_round_m": 2.4579948359694885,
    "mega_rounds": 12,
-   "mega_share": 0.039748781933749436,
+   "mega_share": 0.03825371591915953,
    "countries": 127,
    "top_countries": {
-    "United States": 0.7077,
-    "China": 0.0814,
-    "United Kingdom": 0.041,
-    "India": 0.0263,
-    "Canada": 0.0208,
+    "United States": 0.71,
+    "China": 0.0801,
+    "United Kingdom": 0.0409,
+    "India": 0.0257,
+    "Canada": 0.0209,
     "Germany": 0.0129
    },
    "industries": {
     "Core AI & Deep Tech": {
      "rounds": 5792,
-     "funding_b": 39.5152,
-     "median_m": 2.2,
-     "share": 0.0734
+     "funding_b": 57.9439,
+     "median_m": 3.1956,
+     "share": 0.0745
     },
     "Enterprise Software": {
      "rounds": 24818,
-     "funding_b": 135.2067,
-     "median_m": 1.97,
-     "share": 0.2512
+     "funding_b": 196.4775,
+     "median_m": 2.7213,
+     "share": 0.2526
     },
     "Healthcare & Biotech": {
      "rounds": 13457,
-     "funding_b": 117.3071,
-     "median_m": 3.0305,
-     "share": 0.2179
+     "funding_b": 170.0232,
+     "median_m": 4.4593,
+     "share": 0.2186
     },
     "Fintech": {
      "rounds": 4882,
-     "funding_b": 38.5328,
-     "median_m": 1.2,
-     "share": 0.0716
+     "funding_b": 54.506,
+     "median_m": 1.6836,
+     "share": 0.0701
     },
     "Consumer & Retail": {
      "rounds": 24061,
-     "funding_b": 132.9615,
-     "median_m": 1.0,
-     "share": 0.247
+     "funding_b": 190.3701,
+     "median_m": 1.432,
+     "share": 0.2448
     },
     "Climate & Energy": {
      "rounds": 3361,
-     "funding_b": 48.4737,
-     "median_m": 4.2732,
+     "funding_b": 70.0937,
+     "median_m": 6.1712,
      "share": 0.0901
     },
     "Other": {
      "rounds": 5512,
-     "funding_b": 26.2326,
-     "median_m": 1.3187,
-     "share": 0.0487
+     "funding_b": 38.2544,
+     "median_m": 1.9204,
+     "share": 0.0492
     }
    },
    "by_year": {
     "2005": {
      "rounds": 2105,
-     "funding_b": 21.129
+     "funding_b": 34.848
     },
     "2006": {
      "rounds": 2888,
-     "funding_b": 24.437
+     "funding_b": 39.045
     },
     "2007": {
      "rounds": 4417,
-     "funding_b": 43.122
+     "funding_b": 66.992
     },
     "2008": {
      "rounds": 4550,
-     "funding_b": 39.852
+     "funding_b": 59.622
     },
     "2009": {
      "rounds": 5826,
-     "funding_b": 36.903
+     "funding_b": 55.408
     },
     "2010": {
      "rounds": 7854,
-     "funding_b": 50.159
+     "funding_b": 74.095
     },
     "2011": {
      "rounds": 9720,
-     "funding_b": 64.557
+     "funding_b": 92.446
     },
     "2012": {
      "rounds": 11731,
-     "funding_b": 58.571
+     "funding_b": 82.174
     },
     "2013": {
      "rounds": 15061,
-     "funding_b": 71.946
+     "funding_b": 99.481
     },
     "2014": {
      "rounds": 17731,
-     "funding_b": 127.555
+     "funding_b": 173.558
     }
    },
    "growth": [
@@ -117,11 +117,11 @@
      "industry": "Core AI & Deep Tech",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 3.1231,
-     "fund_end_b": 5.8537,
+     "fund_start_b": 5.0674,
+     "fund_end_b": 8.012,
      "deals_start": 285.5,
      "deals_end": 1159.5,
-     "Funding growth": 0.0817,
+     "Funding growth": 0.0589,
      "Deal-count growth": 0.1915,
      "share_start": 0.1374,
      "share_end": 0.0588,
@@ -131,11 +131,11 @@
      "industry": "Enterprise Software",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 8.0173,
-     "fund_end_b": 22.9551,
+     "fund_start_b": 13.0012,
+     "fund_end_b": 31.4494,
      "deals_start": 1012.5,
      "deals_end": 4589.5,
-     "Funding growth": 0.1405,
+     "Funding growth": 0.1167,
      "Deal-count growth": 0.2079,
      "share_start": 0.3519,
      "share_end": 0.2391,
@@ -145,11 +145,11 @@
      "industry": "Healthcare & Biotech",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 4.1982,
-     "fund_end_b": 18.779,
+     "fund_start_b": 6.8073,
+     "fund_end_b": 25.7283,
      "deals_start": 345.0,
      "deals_end": 2464.0,
-     "Funding growth": 0.2059,
+     "Funding growth": 0.1808,
      "Deal-count growth": 0.2786,
      "share_start": 0.1842,
      "share_end": 0.1957,
@@ -159,11 +159,11 @@
      "industry": "Fintech",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 0.862,
-     "fund_end_b": 11.1671,
+     "fund_start_b": 1.4033,
+     "fund_end_b": 15.2418,
      "deals_start": 77.5,
      "deals_end": 1235.0,
-     "Funding growth": 0.3774,
+     "Funding growth": 0.3474,
      "Deal-count growth": 0.4135,
      "share_start": 0.0385,
      "share_end": 0.1005,
@@ -173,11 +173,11 @@
      "industry": "Consumer & Retail",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 4.5156,
-     "fund_end_b": 29.29,
+     "fund_start_b": 7.3277,
+     "fund_end_b": 40.0699,
      "deals_start": 545.5,
      "deals_end": 5099.0,
-     "Funding growth": 0.2633,
+     "Funding growth": 0.2366,
      "Deal-count growth": 0.3223,
      "share_start": 0.1988,
      "share_end": 0.2891,
@@ -187,11 +187,11 @@
      "industry": "Climate & Energy",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 0.616,
-     "fund_end_b": 6.9576,
+     "fund_start_b": 0.9951,
+     "fund_end_b": 9.5199,
      "deals_start": 60.0,
      "deals_end": 556.0,
-     "Funding growth": 0.354,
+     "Funding growth": 0.3262,
      "Deal-count growth": 0.3209,
      "share_start": 0.0266,
      "share_end": 0.0691,
@@ -201,11 +201,11 @@
      "industry": "Other",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 1.4507,
-     "fund_end_b": 4.748,
+     "fund_start_b": 2.3448,
+     "fund_end_b": 6.4983,
      "deals_start": 170.5,
      "deals_end": 1293.0,
-     "Funding growth": 0.1598,
+     "Funding growth": 0.1359,
      "Deal-count growth": 0.2882,
      "share_start": 0.0627,
      "share_end": 0.0476,
@@ -215,11 +215,11 @@
      "industry": "All industries",
      "start": "2005\u20132006",
      "end": "2013\u20132014",
-     "fund_start_b": 22.7829,
-     "fund_end_b": 99.7506,
+     "fund_start_b": 36.9468,
+     "fund_end_b": 136.5197,
      "deals_start": 2496.5,
      "deals_end": 16396.0,
-     "Funding growth": 0.2027,
+     "Funding growth": 0.1775,
      "Deal-count growth": 0.2652,
      "share_start": NaN,
      "share_end": NaN,
@@ -242,80 +242,80 @@
     2021,
     2025
    ],
-   "funding_b": 154.8904298,
+   "funding_b": 164.77565523723456,
    "pct_no_amount": 0.1335548172757475,
-   "median_round_m": 10.0,
+   "median_round_m": 10.571476393328565,
    "mega_rounds": 12,
-   "mega_share": 0.1277677389465156,
+   "mega_share": 0.1241169255891135,
    "countries": 75,
    "top_countries": {
-    "United States": 0.6725,
-    "United Kingdom": 0.06,
-    "Israel": 0.041,
-    "Canada": 0.0408,
-    "France": 0.0344,
-    "Germany": 0.0279
+    "United States": 0.6739,
+    "United Kingdom": 0.0601,
+    "Canada": 0.0416,
+    "Israel": 0.0406,
+    "France": 0.0337,
+    "Germany": 0.0273
    },
    "industries": {
     "Core AI & Deep Tech": {
      "rounds": 1237,
-     "funding_b": 60.4909,
-     "median_m": 15.0,
-     "share": 0.3905
+     "funding_b": 63.8574,
+     "median_m": 15.8572,
+     "share": 0.3875
     },
     "Enterprise Software": {
      "rounds": 1658,
-     "funding_b": 53.8883,
-     "median_m": 8.7,
-     "share": 0.3479
+     "funding_b": 57.8229,
+     "median_m": 9.2417,
+     "share": 0.3509
     },
     "Healthcare & Biotech": {
      "rounds": 452,
-     "funding_b": 11.5418,
-     "median_m": 12.0,
+     "funding_b": 12.2795,
+     "median_m": 12.6457,
      "share": 0.0745
     },
     "Fintech": {
      "rounds": 382,
-     "funding_b": 9.5808,
-     "median_m": 9.5,
-     "share": 0.0619
+     "funding_b": 10.2382,
+     "median_m": 10.1044,
+     "share": 0.0621
     },
     "Consumer & Retail": {
      "rounds": 461,
-     "funding_b": 8.9926,
-     "median_m": 6.89,
-     "share": 0.0581
+     "funding_b": 9.4724,
+     "median_m": 7.0,
+     "share": 0.0575
     },
     "Climate & Energy": {
      "rounds": 71,
-     "funding_b": 0.8549,
-     "median_m": 6.6,
+     "funding_b": 0.9039,
+     "median_m": 7.0,
      "share": 0.0055
     },
     "Other": {
      "rounds": 254,
-     "funding_b": 9.5412,
+     "funding_b": 10.2013,
      "median_m": 10.0,
-     "share": 0.0616
+     "share": 0.0619
     }
    },
    "by_year": {
     "2021": {
      "rounds": 750,
-     "funding_b": 29.438
+     "funding_b": 34.995
     },
     "2022": {
      "rounds": 795,
-     "funding_b": 21.946
+     "funding_b": 24.155
     },
     "2023": {
      "rounds": 844,
-     "funding_b": 24.503
+     "funding_b": 25.904
     },
     "2024": {
      "rounds": 1056,
-     "funding_b": 26.779
+     "funding_b": 27.499
     },
     "2025": {
      "rounds": 1070,
@@ -327,11 +327,11 @@
      "industry": "Core AI & Deep Tech",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 8.2196,
-     "fund_end_b": 16.5958,
+     "fund_start_b": 9.4601,
+     "fund_end_b": 16.7282,
      "deals_start": 231.0,
      "deals_end": 267.0,
-     "Funding growth": 0.2639,
+     "Funding growth": 0.2093,
      "Deal-count growth": 0.0495,
      "share_start": 0.3201,
      "share_end": 0.4075,
@@ -341,11 +341,11 @@
      "industry": "Enterprise Software",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 10.4252,
-     "fund_end_b": 12.6375,
+     "fund_start_b": 12.0353,
+     "fund_end_b": 12.7729,
      "deals_start": 275.0,
      "deals_end": 402.5,
-     "Funding growth": 0.0662,
+     "Funding growth": 0.02,
      "Deal-count growth": 0.1354,
      "share_start": 0.4012,
      "share_end": 0.3337,
@@ -355,11 +355,11 @@
      "industry": "Healthcare & Biotech",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 2.0534,
-     "fund_end_b": 2.9203,
+     "fund_start_b": 2.345,
+     "fund_end_b": 2.952,
      "deals_start": 79.0,
      "deals_end": 107.0,
-     "Funding growth": 0.1246,
+     "Funding growth": 0.0798,
      "Deal-count growth": 0.1064,
      "share_start": 0.0824,
      "share_end": 0.0774,
@@ -369,11 +369,11 @@
      "industry": "Fintech",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 1.7566,
-     "fund_end_b": 2.1427,
+     "fund_start_b": 2.0207,
+     "fund_end_b": 2.1564,
      "deals_start": 68.5,
      "deals_end": 89.0,
-     "Funding growth": 0.0685,
+     "Funding growth": 0.0219,
      "Deal-count growth": 0.0912,
      "share_start": 0.0686,
      "share_end": 0.0503,
@@ -383,11 +383,11 @@
      "industry": "Consumer & Retail",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 1.3472,
-     "fund_end_b": 2.6425,
+     "fund_start_b": 1.5351,
+     "fund_end_b": 2.6656,
      "deals_start": 68.0,
      "deals_end": 118.0,
-     "Funding growth": 0.2518,
+     "Funding growth": 0.202,
      "Deal-count growth": 0.2017,
      "share_start": 0.0545,
      "share_end": 0.0662,
@@ -397,11 +397,11 @@
      "industry": "Climate & Energy",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 0.1046,
-     "fund_end_b": 0.2219,
+     "fund_start_b": 0.121,
+     "fund_end_b": 0.2242,
      "deals_start": 9.5,
      "deals_end": 19.0,
-     "Funding growth": 0.2851,
+     "Funding growth": 0.2282,
      "Deal-count growth": 0.2599,
      "share_start": 0.004,
      "share_end": 0.0058,
@@ -411,11 +411,11 @@
      "industry": "Other",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 1.7855,
-     "fund_end_b": 2.3406,
+     "fund_start_b": 2.0578,
+     "fund_end_b": 2.3616,
      "deals_start": 41.5,
      "deals_end": 60.5,
-     "Funding growth": 0.0944,
+     "Funding growth": 0.047,
      "Deal-count growth": 0.1339,
      "share_start": 0.0692,
      "share_end": 0.059,
@@ -425,11 +425,11 @@
      "industry": "All industries",
      "start": "2021\u20132022",
      "end": "2024\u20132025",
-     "fund_start_b": 25.6922,
-     "fund_end_b": 39.5013,
+     "fund_start_b": 29.575,
+     "fund_end_b": 39.861,
      "deals_start": 772.5,
      "deals_end": 1063.0,
-     "Funding growth": 0.1542,
+     "Funding growth": 0.1046,
      "Deal-count growth": 0.1123,
      "share_start": NaN,
      "share_end": NaN,

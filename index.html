@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Following the Money · DS4200</title>
-  <meta name="description" content="How venture capital allocation across industries has shifted between 2005–2014 and the AI boom of 2021–2025.">
+  <meta name="description" content="How venture capital was divided across industries in 2005–2014, and how AI venture funding is divided in 2021–2025.">
   <link rel="stylesheet" href="assets/style.css">
   <script src="https://cdn.jsdelivr.net/npm/vega@6.2.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
@@ -18,8 +18,8 @@
     <div class="kicker">DS4200 · Information Presentation &amp; Visualization · Fall 2026</div>
     <h1>Following the Money: How Venture Capital Is Shifting Across Industries</h1>
     <p class="lede">A decade ago, startup money was spread across software, consumer apps, biotech and clean tech.
-      Today, a large and growing share of AI venture funding flows to the companies building AI itself. We compare
-      two eras to see what changed, where, and why.</p>
+      Today, most AI venture funding flows to the companies building AI itself. We compare the two periods to see how
+      the pattern of venture funding has changed.</p>
     <div class="byline">Linxuan Huang · Nathan Dougherty · Alan Verreault</div>
   </div>
 </header>
@@ -45,24 +45,46 @@
 <section id="intro">
   <h2>Introduction</h2>
   <div class="prose">
-    <p>Venture capital (VC) funds early-stage companies as they build new technologies, enter markets and scale.
-      Where that money goes is a leading signal of which industries investors believe will matter next. The recent
-      surge in artificial intelligence raises a natural question: <em>is capital concentrating in AI, and at whose
-      expense?</em> Founders, investors and policymakers all care about the answer, because concentration affects
-      which ideas get built and which sectors struggle to raise money.</p>
-    <p>We compare two snapshots of the startup market: <strong>2005–2014</strong>, using a broad database of every
-      startup funding round recorded by Crunchbase, and <strong>2021–2025</strong>, using a dataset of funding rounds
-      raised by AI startups. Placing the eras side by side shows how the structure of venture funding has changed, and
-      within the recent era, how AI money is divided among the markets AI companies serve. Our goal is to describe
-      historical patterns, not to predict investment returns.</p>
+    <p>Venture capital (VC) is money that investment firms put into young, private companies in exchange for a share of
+      ownership. Where that money goes is an early signal of which industries investors believe will matter next. The
+      recent surge in artificial intelligence raises a natural question: <em>is venture money concentrating in a few
+      kinds of AI companies, and how different is that from the way startup money was divided a decade ago?</em> The
+      answer matters to founders deciding what to build, to investors and to policymakers, because concentration affects
+      which ideas get funded.</p>
+    <p>We compare two snapshots. For <strong>2005–2014</strong> we use a broad Crunchbase database of startup funding
+      rounds across all industries. For <strong>2021–2025</strong> we use a dataset of funding rounds raised by AI startups
+      only. The first shows how startup money in general was divided; the second shows how AI startup money is divided
+      among the markets AI companies serve, such as health, finance or enterprise software. Because the second dataset
+      covers AI startups only, it cannot tell us how much of <em>all</em> venture money now goes to AI; it can tell us
+      how concentrated AI funding is and how that compares with the earlier market. Our goal is to describe patterns,
+      not to predict investment returns.</p>
+
+    <h3>Venture capital in 60 seconds</h3>
+    <p>A startup raises money in <strong>funding rounds</strong>. It usually starts with a small <em>seed</em> round to
+      build a first product, then raises larger <em>Series A</em>, <em>Series B</em>, <em>Series C</em> rounds and beyond
+      as it grows. Later rounds are larger and go to more established companies. Each round has a lead investor and an
+      amount, which is sometimes kept private.</p>
+
+    <h3>Key terms used on this page</h3>
+    <dl class="glossary">
+      <div><dt>Funding round</dt><dd>One investment event: a company raising money from investors at a point in time.</dd></div>
+      <div><dt>Disclosed funding</dt><dd>The total of round amounts that were made public. Rounds with a private amount still count as rounds.</dd></div>
+      <div><dt>Mega-round</dt><dd>A single round of $1 billion or more, such as Anthropic's $3.75B round in 2025.</dd></div>
+      <div><dt>Median round</dt><dd>The typical round size: half of rounds are smaller and half are larger. Unlike the average, it is not pulled up by a few huge deals.</dd></div>
+      <div><dt>Share of funding</dt><dd>An industry's dollars divided by all dollars in the same year or era.</dd></div>
+      <div><dt>Annual growth rate</dt><dd>The steady yearly percentage change that would take funding from its starting level to its ending level.</dd></div>
+      <div><dt>Percentage points (pp)</dt><dd>The difference between two percentages. A share moving from 32% to 41% rose by 9 percentage points.</dd></div>
+      <div><dt>2025 dollars</dt><dd>All amounts are adjusted for inflation to 2025 prices, so $1 in 2005 counts as about $1.65.</dd></div>
+    </dl>
+
     <h3>Our tasks</h3>
     <ol class="tasks">
-      <li><strong>Compare allocation:</strong> how does each era divide its funding among industry groups?</li>
-      <li><strong>Find growth and decline:</strong> is overall funding increasing or decreasing, and which industries grew faster or slower than the market?</li>
+      <li><strong>Track the trend and the mix:</strong> how did total funding change year by year, and how was it divided among industry groups?</li>
+      <li><strong>Find growth and decline:</strong> which industries grew faster or slower than the market in each period?</li>
       <li><strong>Break industries down:</strong> which subsectors inside each group attract the money?</li>
       <li><strong>Separate deals from dollars:</strong> is an industry's growth driven by more deals or by bigger ones?</li>
       <li><strong>Compare life-cycle stages:</strong> does money flow to early-stage or late-stage companies, and has that shifted?</li>
-      <li><strong>Locate the money:</strong> which countries receive the most funding, and has the geography changed?</li>
+      <li><strong>Locate the money:</strong> which countries receive the most funding, and how did their rankings change?</li>
     </ol>
   </div>
 </section>
@@ -77,7 +99,7 @@
     <thead><tr><th>Dataset</th><th>Raw size</th><th>After cleaning</th><th>Attributes</th></tr></thead>
     <tbody>
       <tr>
-        <td><strong>Crunchbase 2015 export</strong><br>all startups, any industry</td>
+        <td><strong>Crunchbase 2015 export</strong><br>startups in all industries</td>
         <td class="n">114,949 rounds<br>12 attributes</td>
         <td class="n">81,883 rounds<br>2005–2014</td>
         <td>company permalink, company name, category list (e.g. <code>Analytics|Big Data|SaaS</code>), country code,
@@ -95,171 +117,181 @@
     </tbody>
   </table>
   <div class="tiles">
-    <div class="tile"><div class="label">2005–2014 · disclosed funding</div><div class="value">$538B</div><div class="note">median round $1.7M</div></div>
-    <div class="tile"><div class="label">2021–2025 · disclosed funding</div><div class="value">$155B</div><div class="note">median round $10.0M</div></div>
-    <div class="tile"><div class="label">Rounds with no usable amount</div><div class="value">18% / 13%</div><div class="note">counted as deals, not dollars</div></div>
-    <div class="tile"><div class="label">$1B+ mega-rounds</div><div class="value">12 / 12</div><div class="note">4% vs. 13% of each era's dollars</div></div>
+    <div class="tile"><div class="label">2005–2014 · disclosed funding</div><div class="value">$778B</div><div class="note">median round $2.5M (2025 dollars)</div></div>
+    <div class="tile"><div class="label">2021–2025 · disclosed funding</div><div class="value">$165B</div><div class="note">median round $10.6M (2025 dollars)</div></div>
+    <div class="tile"><div class="label">Rounds with no public amount</div><div class="value">18% / 13%</div><div class="note">counted as deals, not dollars</div></div>
+    <div class="tile"><div class="label">$1B+ mega-rounds</div><div class="value">12 / 12</div><div class="note">4% vs. 12% of each period's dollars</div></div>
   </div>
   <div class="prose">
     <h3>Cleaning and harmonization</h3>
     <ul>
       <li><strong>Duplicates:</strong> removed repeated round IDs, plus rounds entered twice for the same company, date, type and amount.</li>
-      <li><strong>Dates:</strong> kept full calendar years only. The Crunchbase export thins out after 2014 because of reporting lag, and 2026 in the AI dataset only runs through June.</li>
-      <li><strong>Round types:</strong> kept equity rounds (seed, angel, Series A–H, growth/private equity, convertible and unlabeled rounds) and dropped debt, grants and crowdfunding, which are not venture capital.</li>
-      <li><strong>Amounts:</strong> amounts under $10,000 are treated as data-entry errors, and rounds of $10B or more are treated as non-VC buyouts (e.g. Freescale's $17.6B buyout in 2006). Rounds without a usable amount still count as deals.</li>
+      <li><strong>Years:</strong> kept full calendar years only. The Crunchbase export thins out after 2014 because of reporting lag, and the AI dataset's 2026 rows only run through June.</li>
+      <li><strong>Round types:</strong> kept equity rounds (seed, angel, Series A–H, growth/private equity, convertible and unlabeled rounds) and removed debt, grants and crowdfunding, which are not venture capital.</li>
+      <li><strong>Amounts:</strong> amounts under $10,000 are treated as data-entry errors and set to missing. Single rounds of $10B or more are removed entirely as non-venture buyouts; this drops one record, Freescale's $17.6B buyout in 2006. Rounds without a usable amount still count as deals.</li>
+      <li><strong>Inflation:</strong> every amount is converted to 2025 dollars using the U.S. Bureau of Labor Statistics consumer price index (CPI-U, annual averages). The $1B mega-round flag uses the amount as announced.</li>
       <li><strong>Industries:</strong> Crunchbase uses 858 free-form category tags, and the AI dataset uses 56 sector labels. We mapped both onto seven shared <em>industry groups</em>. A Crunchbase company with several tags is assigned the single most specific group (health, finance and climate beat core tech, which beats generic software and consumer tags), so each round is counted once and stacked totals are valid. The tag or sector that decided the group is kept as the round's <em>subsector</em>.</li>
-      <li><strong>Stages:</strong> both datasets' stage labels were bucketed into seven comparable stages, from pre-seed to growth/PE.</li>
+      <li><strong>Stages:</strong> both datasets' stage labels were grouped into seven comparable stages, from pre-seed to growth/private equity.</li>
       <li><strong>Countries:</strong> ISO codes and spelled-out names (including variants such as "England, United Kingdom") were standardized to ISO numeric codes for mapping.</li>
-      <li><strong>Derived features:</strong> share of each year's funding, average and median round size (suggested in our peer reviews), compound annual growth rate, and a $1B+ mega-round flag.</li>
+      <li><strong>Derived features:</strong> share of each year's funding, average and median round size (suggested in our peer reviews), annual growth rate, and a $1B+ mega-round flag.</li>
     </ul>
   </div>
   <div class="callout">
     <strong>Reading the comparison fairly</strong>
-    The two datasets differ in coverage. The older one covers every startup, while the newer one covers only AI
-    startups and is a 5,000-round sample. Absolute dollar totals are therefore not comparable across eras. Throughout
-    the site we compare <em>shares</em> and <em>growth rates within each era</em>, and in the recent era the industry
-    groups describe the market an AI company serves (e.g. an AI healthcare startup counts under Healthcare &amp; Biotech).
+    The two datasets cover different populations: the earlier one includes startups in every industry, while the later
+    one is a 5,000-round sample of AI startups only. A lower total in the later period does not mean venture funding
+    shrank, and a small share for health or finance does not mean those industries lost money overall. Throughout the
+    site we compare <em>shapes</em>, <em>shares</em> and <em>growth rates within each period</em>. Each chart repeats
+    this scope note.
   </div>
 </section>
 
 <!-- ============================================================== -->
 <section id="allocation">
-  <h2><span class="num">1</span>Where the money goes</h2>
-  <div class="prose"><p>Task T1: how total funding changed year by year in each era, and how that money was divided
-    among the seven industry groups. Both panels use the same dollar scale. The black line is each year's total, and the
-    colored bands show which industries it went to.</p></div>
+  <h2><span class="num">1 ·</span> Where the money goes</h2>
+  <div class="prose"><p>Task T1: how total funding changed year by year, and how it was divided among the seven
+    industry groups. Both panels use the same dollar scale. The black line is each year's total, and the colored
+    bands show which industries it went to.</p></div>
   <div class="card">
+    <p class="scope"><b>Left:</b> startups in all industries, 2005–2014 · <b>Right:</b> AI startups only, 2021–2025 (5,000-round sample) · amounts in 2025 dollars</p>
     <p class="howto"><span>Starts on total dollars; switch to share of year to compare the industry mix</span><span>Toggle $1B+ mega-rounds</span><span>Click a legend entry to isolate a group (shift-click for several)</span><span>Hover for exact values</span></p>
     <div data-spec="allocation"></div>
   </div>
   <div class="takeaway prose">
     <h3>Takeaway</h3>
-    <p><strong>Funding rose in both eras, but along very different paths.</strong> In 2005–2014 disclosed funding grew
-      about sixfold, from $21B in 2005 to $128B in 2014. The climb paused during the 2008–09 financial crisis and again in
-      2012, then accelerated sharply in 2013–14. In the AI era, funding fell from $29B in 2021 to $22B in 2022 as the
-      post-pandemic boom cooled, stayed flat through 2024 at $25–27B, then nearly doubled to $52B in 2025. Unchecking the
-      mega-round box shows that a dozen $1B+ rounds account for $13B of that 2025 jump. The right panel is lower
-      because the dataset is a 5,000-round sample of AI startups only, not because venture funding as a whole shrank, so
-      compare the <em>shapes</em> of the two lines rather than their heights.</p>
-    <p>Switching to <em>share of year</em> shows the industry mix. In 2005–2014 the money was spread across Enterprise
-      Software (25% of the era's dollars), Consumer &amp; Retail (25%) and Healthcare &amp; Biotech (22%). Among AI
-      startups in 2021–2025, Core AI &amp; Deep Tech (39%) and Enterprise Software (35%) take nearly three-quarters, and
-      Core AI's share climbed from 32% in 2021–22 to 41% in 2024–25.</p>
+    <p class="headline">Funding rose fivefold in 2005–2014; among AI startups it fell, stalled, then doubled in 2025.</p>
+    <p>In 2005–2014, disclosed funding grew from $35B in 2005 to $174B in 2014, pausing during the 2008–09 financial
+      crisis. Among AI startups, funding fell from $35B in 2021 to $24B in 2022, stayed near $26–28B through 2024, then
+      nearly doubled to $52B in 2025. A dozen $1B+ rounds account for $13B of that 2025 jump; uncheck the mega-round box
+      to see it. The right panel is lower only because it covers a sample of AI startups, so compare the shapes of the
+      two lines, not their heights.</p>
+    <p>Switching to <em>share of year</em> shows the mix. In 2005–2014 money was spread across Enterprise Software (25%),
+      Consumer &amp; Retail (25%) and Healthcare &amp; Biotech (22%). Among AI startups, Core AI &amp; Deep Tech (39%) and
+      Enterprise Software (35%) take nearly three-quarters, and Core AI's share rose from 32% in 2021–22 to 41% in
+      2024–25.</p>
   </div>
 </section>
 
 <!-- ============================================================== -->
 <section id="growth">
-  <h2><span class="num">2</span>Which industries grew, and which fell behind?</h2>
-  <div class="prose"><p>Task T2: is funding increasing or decreasing, and where? Each bar is a compound annual growth
-    rate from the first two years of an era to the last two. Two-year averages keep a single unusual year from
-    dominating.</p></div>
+  <h2><span class="num">2 ·</span> Which industries grew, and which fell behind?</h2>
+  <div class="prose"><p>Task T2: Chart 1 shows the level of funding; this chart condenses it into one number per
+    industry, its average yearly growth from the start of a period to the end. Each bar compares the average of the
+    first two years with the average of the last two, so a single unusual year cannot dominate. Both panels share one
+    scale, so equal bar lengths mean equal growth.</p></div>
   <div class="card">
-    <p class="howto"><span>Change the measure: funding growth, deal-count growth or change in share</span><span>Toggle $1B+ mega-rounds</span><span>Click a bar to highlight that group in both eras (double-click to clear)</span><span>Hover for start and end values</span></p>
+    <p class="scope"><b>Left:</b> startups in all industries, 2005–2014 · <b>Right:</b> AI startups only, 2021–2025 · growth in 2025 dollars, after inflation</p>
+    <p class="howto"><span>Change the measure: funding growth, deal-count growth or change in share</span><span>Toggle $1B+ mega-rounds</span><span>Click a bar to highlight that group in both periods (double-click to clear)</span><span>Hover for start and end values</span></p>
     <div data-spec="growth"></div>
   </div>
   <div class="takeaway prose">
     <h3>Takeaway</h3>
-    <p><strong>Overall funding increased in both eras:</strong> about 20% a year in 2005–2014 (from roughly $23B a
-      year to $100B a year) and 15% a year for AI startups in 2021–2025 ($26B to $40B a year, after a dip in 2022). In
-      the earlier era, the fastest-growing groups were Fintech (+38% a year) and Climate &amp; Energy (+35%), and the
-      slowest was Core AI &amp; Deep Tech (+8%). In the AI era, Core AI &amp; Deep Tech grew 26% a year, but its deal
-      count grew only 5% a year: roughly the same number of companies raised much larger rounds. <strong>Unchecking
-      the mega-round box changes the story:</strong> without the dozen $1B+ rounds (e.g. Anthropic, Anysphere and
-      Mistral AI in 2025), Core AI's growth falls to 7% a year and its share of funding actually slips by a point.
-      Enterprise Software and Fintech lost share in the AI era, and Climate &amp; Energy grew quickly from a very small
-      base.</p>
+    <p class="headline">Core AI's rapid growth comes almost entirely from a dozen $1B+ rounds.</p>
+    <p>After inflation, total funding grew 18% a year in 2005–2014 (from 2005–06 to 2013–14) and 10% a year among AI
+      startups (from 2021–22 to 2024–25). In the earlier period Fintech (+35% a year) and Climate &amp; Energy (+33%) grew
+      fastest, and Core AI &amp; Deep Tech slowest (+6%). Among AI startups, Core AI &amp; Deep Tech grew 21% a year while
+      its number of rounds grew only 5%: about the same number of companies raised much larger rounds. Uncheck the
+      mega-round box and Core AI's growth falls to 3% a year, and its share slips by a point instead of rising by nine.
+      Enterprise Software and Fintech barely grew (+2%), while Climate &amp; Energy grew quickly from a very small base.</p>
   </div>
 </section>
 
 <!-- ============================================================== -->
 <section id="subsectors">
-  <h2><span class="num">3</span>Inside each industry</h2>
+  <h2><span class="num">3 ·</span> Inside each industry</h2>
   <div class="prose"><p>Task T3: the treemap splits each industry group into its subsectors, using Crunchbase category
     tags for 2005–2014 and the dataset's sector labels for 2021–2025. Tile area is proportional to disclosed funding or
     to the number of rounds. <em>Built with D3.</em></p></div>
   <div class="card">
+    <p class="scope">2005–2014 covers startups in all industries; 2021–2025 covers AI startups only · amounts in 2025 dollars</p>
     <div class="controls">
-      <div><span class="lbl">Era</span><span class="seg" id="treemap-era"></span></div>
+      <div><span class="lbl">Period</span><span class="seg" id="treemap-era"></span></div>
       <div><span class="lbl">Size tiles by</span><span class="seg" id="treemap-metric"></span></div>
     </div>
+    <div class="jump"><span class="lbl">Jump to</span><span id="treemap-jump" style="display:contents"></span></div>
     <div class="crumb" id="treemap-crumb"></div>
     <div id="treemap"><div class="tip" id="treemap-tip"></div></div>
   </div>
   <div class="takeaway prose">
     <h3>Takeaway</h3>
-    <p>Biotechnology is by far the largest tile of 2005–2014: $78B, or 15% of the era's funding. That is about
-      twice the size of the next tiles, Clean Technology ($38B, 7%) and E-Commerce ($35B, 6%), followed by generic
-      Software ($30B, 6%). Funding was spread widely: the three largest subsectors together took 28% of the era's
-      dollars. In 2021–2025 the three largest take 61%. "High Tech" companies (frontier-model labs, AI chips and AI
-      cloud providers) alone took $47B, 31% of the era, followed by Enterprise Applications (17%) and Enterprise
-      Infrastructure (13%). Switching the tiles to <em>number of rounds</em> shrinks both leaders. High Tech falls from
-      31% of dollars to 22% of rounds, and Biotechnology falls from 15% to 9%, so their weight comes from large rounds
-      rather than deal volume. Zoom into Healthcare &amp; Biotech in each era to see the shift from biotech to
-      AI-enabled health technology (Healthtech, $8.8B).</p>
+    <p class="headline">Three subsectors took 28% of the money in 2005–2014; among AI startups, three take 61%.</p>
+    <p>Biotechnology was by far the largest tile of 2005–2014 ($114B, 15% of the period), about twice the size of the
+      next ones, Clean Technology (7%) and E-Commerce (6%). Among AI startups, "High Tech" companies (frontier-model labs,
+      AI chips and AI cloud providers) alone took $50B, 30% of the period, followed by Enterprise Applications (18%) and
+      Enterprise Infrastructure (13%). Switching to <em>number of rounds</em> shrinks both leaders: High Tech falls to
+      22% of rounds and Biotechnology to 9%, so their size comes from large rounds rather than many deals. Use the
+      <em>Jump to</em> buttons to open small groups such as Climate &amp; Energy, which are too thin to click in the
+      treemap.</p>
   </div>
 </section>
 
 <!-- ============================================================== -->
 <section id="deals">
-  <h2><span class="num">4</span>More deals, or bigger deals?</h2>
-  <div class="prose"><p>Task T4: each dot is one industry group in one year. Dots far to the right have many rounds,
-    and dots high up raised a lot of money. Dots that sit high relative to their deal count, and larger dots, mean bigger
-    typical rounds. Both axes use log scales so small and large groups fit on one chart.</p></div>
+  <h2><span class="num">4 ·</span> More deals, or bigger deals?</h2>
+  <div class="prose"><p>Task T4: each dot is one industry group in one year. <strong>How to read it:</strong> a dot
+    further right had more funding rounds; a dot higher up raised more money; a bigger dot means a bigger typical
+    (median) round. If a group moves up without moving right, its growth came from bigger deals, not more of them. Both
+    axes use log scales, where each gridline is ten times the one before, so small and large groups fit on one chart.</p></div>
   <div class="card">
-    <p class="howto"><span>Hover a dot to trace that group across years in both eras (other groups turn gray)</span><span>Click a legend entry to filter</span><span>Dot size = median round</span></p>
+    <p class="scope"><b>Left:</b> startups in all industries, 2005–2014 · <b>Right:</b> AI startups only, 2021–2025 · each panel has its own scale</p>
+    <p class="howto"><span>Hover a dot to trace that group across years in both periods (other groups turn gray)</span><span>Click a legend entry to filter</span><span>Dot size = median round</span></p>
     <div data-spec="scatter"></div>
   </div>
   <div class="takeaway prose">
     <h3>Takeaway</h3>
-    <p>In 2005–2014 the dots fall along a fairly tight diagonal: industries with more deals raised proportionally more
-      money, and median rounds were small ($1.0M for Consumer &amp; Retail, $3.0M for Healthcare &amp; Biotech and $4.3M
-      for capital-hungry Climate &amp; Energy). In 2021–2025 typical rounds are roughly five times larger (a $10M median
-      overall), and Core AI &amp; Deep Tech separates from the pack. It accounts for 27% of rounds but 39% of dollars,
-      with the largest median round ($15M). In 2025 its funding more than doubled (from $10B to $23B) even though its number of rounds fell. Enterprise Software
-      grows the other way, through many more deals of moderate size. Climate &amp; Energy stays a small cluster in
-      the bottom-left corner.</p>
+    <p class="headline">Typical AI-era rounds are about four times larger, and Core AI grew by deal size, not deal count.</p>
+    <p>In 2005–2014 the dots fall along a tight diagonal: industries with more deals raised proportionally more money,
+      and typical rounds were small ($1.4M for Consumer &amp; Retail, $4.5M for Healthcare &amp; Biotech, $6.2M for
+      Climate &amp; Energy, in 2025 dollars). Among AI startups the median round is $10.6M, about four times the earlier
+      $2.5M even after inflation. Core AI &amp; Deep Tech has 27% of the rounds but 39% of the dollars. In 2025 its
+      funding more than doubled, from $10B to $23B, even though its number of rounds fell from 310 to 224, so its dot
+      moves up and to the left.</p>
   </div>
 </section>
 
 <!-- ============================================================== -->
 <section id="stages">
-  <h2><span class="num">5</span>Has the money moved later in the startup life cycle?</h2>
-  <div class="prose"><p>Task T5: each row adds up to 100% and shows how one industry group's rounds (or dollars) split
-    across funding stages. Using proportions lets small and large groups be compared directly.</p></div>
+  <h2><span class="num">5 ·</span> Has the money moved later in the startup life cycle?</h2>
+  <div class="prose"><p>Task T5: each row of the first two panels adds up to 100% and shows how one industry group's
+    rounds (or dollars) split across funding stages. The third panel subtracts the earlier period from the later one:
+    blue cells gained share in the AI era and red cells lost it. Rounds with no stage label are hidden by default.</p></div>
   <div class="card">
-    <p class="howto"><span>Switch between share of rounds and share of dollars</span><span>Hide rounds with no stage label</span><span>Hover a cell for counts and dollars</span></p>
+    <p class="scope"><b>Left:</b> startups in all industries, 2005–2014 · <b>Middle:</b> AI startups only, 2021–2025 · <b>Right:</b> the difference</p>
+    <p class="howto"><span>Switch between share of rounds and share of dollars</span><span>Show or hide rounds with no stage label</span><span>Hover a cell for counts and dollars</span></p>
     <div data-spec="stages"></div>
   </div>
   <div class="takeaway prose">
     <h3>Takeaway</h3>
-    <p>By count, the 2005–2014 market was seed-heavy: 37% of all rounds were pre-seed, seed or angel, rising to about
-      half for Fintech and Consumer &amp; Retail, where products were cheap to launch. AI-era rounds are spread more
-      evenly. The seed share falls to 28% and Series A rises from 14% to 20%, consistent with AI companies needing more
-      capital earlier. Switching to <em>share of dollars</em> shows where the money concentrates: Series D and later
-      rounds took 25% of AI-era dollars versus 14% before, led by Core AI &amp; Deep Tech. Roughly 30% of rounds in both
-      datasets carry no stage label. Hiding them leaves the pattern intact.</p>
+    <p class="headline">AI startups raise fewer seed rounds and put far more money into Series C and later rounds.</p>
+    <p>By count, seed and angel rounds fell from 53% of labeled rounds in 2005–2014 to 40% among AI startups, while
+      Series A rose from 21% to 28%. The drop is sharpest in Fintech (65% seed before, 42% now). Switch to <em>share of
+      dollars</em> and the change panel turns blue in the later columns: Series C and Series D+ rounds took 57% of
+      AI-era dollars versus 34% before. The large red Growth / PE column reflects private-equity rounds that appear mostly
+      in the Crunchbase data, so treat that column with care. About 30% of rounds in both datasets have no stage label;
+      showing them does not change the pattern.</p>
   </div>
 </section>
 
 <!-- ============================================================== -->
 <section id="geography">
-  <h2><span class="num">6</span>Where the money lands</h2>
-  <div class="prose"><p>Task T6: each country is colored by its share of its era's disclosed funding. A log color scale
-    keeps smaller ecosystems visible next to the United States. The bar charts rank the top ten countries for the
-    selected industry group.</p></div>
+  <h2><span class="num">6 ·</span> Where the money lands</h2>
+  <div class="prose"><p>Task T6: each country is colored by its share of its period's disclosed funding. A log color
+    scale keeps smaller ecosystems visible next to the United States. Below the maps, a slope chart connects each
+    country's rank in 2005–2014 to its rank in 2021–2025.</p></div>
   <div class="card">
-    <p class="howto"><span>Pick an industry group from the dropdown</span><span>Hover a country for its share, dollars and rounds</span><span>Click a bar to outline that country on both maps</span></p>
+    <p class="scope"><b>Left map:</b> startups in all industries, 2005–2014 · <b>Right map:</b> AI startups only, 2021–2025</p>
+    <p class="howto"><span>Pick an industry group from the dropdown</span><span>Hover a country for its share, dollars and rounds</span><span>Click a line in the slope chart to outline that country on both maps</span></p>
     <div data-spec="geography"></div>
   </div>
   <div class="takeaway prose">
     <h3>Takeaway</h3>
-    <p>The United States dominates both eras, with 71% of disclosed funding in 2005–2014 and 67% for AI startups in
-      2021–2025. Below it, the rankings reshuffle. China was the clear number two in the earlier era (8%) but falls to
-      seventh (3%) in the AI sample, while the United Kingdom (6%), Israel (4%), Canada (4%) and France (3%) move up.
-      Israel's rise from 1% to 4% is the largest relative gain. Filtering the dropdown to Core AI &amp; Deep Tech shows
-      core AI money is even more concentrated in the US (73%), with France (6%, led by Mistral AI) and Israel (5%) as the next largest.
-      The AI dataset draws mainly on English-language sources, so it probably undercounts Chinese AI funding.</p>
+    <p class="headline">The United States holds about two-thirds of the money in both periods; China fell from second to seventh.</p>
+    <p>The US received 71% of disclosed funding in 2005–2014 and 67% among AI startups in 2021–2025. Below it, the
+      rankings reshuffle. China drops from 8.0% to 2.7%, while the United Kingdom (6.0%), Canada (4.2%), Israel (4.1%) and
+      France (3.4%) all move ahead of it. Israel's rise from 1.2% to 4.1% is the largest relative gain. Choose Core AI
+      &amp; Deep Tech in the dropdown: core AI money is even more concentrated in the US (73%), with France (5.6%, led by
+      Mistral AI) and Israel (4.5%) next. The AI dataset draws mainly on English-language sources, so it probably
+      undercounts Chinese AI funding.</p>
   </div>
 </section>
 
@@ -267,18 +299,18 @@
 <section id="summary">
   <h2>Summary of findings</h2>
   <div class="findings">
-    <div class="finding"><h4>Funding is growing, but it is concentrating</h4><p>Total funding rose about 20% a year in 2005–2014 and 15% a year for AI startups in 2021–2025. In the AI era, though, nearly three-quarters of the money goes to two groups: core AI and enterprise software.</p></div>
-    <div class="finding"><h4>A few mega-rounds drive the AI surge</h4><p>Twelve $1B+ rounds account for 13% of AI-era dollars, compared with 4% before. Excluding them cuts Core AI's growth from 26% to 7% a year.</p></div>
-    <div class="finding"><h4>Bigger checks, not more companies</h4><p>Median rounds are about five times larger than a decade ago. Core AI's deal count barely grew while its funding soared, and a growing share of dollars goes to Series D and later.</p></div>
-    <div class="finding"><h4>Applied sectors get a small slice</h4><p>Health, finance, consumer and climate, which held most of the money in 2005–2014, each receive under 8% of AI venture dollars today. Climate gets less than 1%.</p></div>
-    <div class="finding"><h4>The US leads; the runners-up changed</h4><p>The United States holds about two-thirds of funding in both eras. The UK, Israel, Canada and France have overtaken China in the AI sample.</p></div>
+    <div class="finding"><h4>Funding is growing, and AI money is concentrated</h4><p>After inflation, funding grew 18% a year in 2005–2014 and 10% a year among AI startups in 2021–2025. Within AI venture funding, nearly three-quarters goes to two groups: core AI and enterprise software.</p></div>
+    <div class="finding"><h4>A few mega-rounds drive the AI surge</h4><p>Twelve $1B+ rounds make up 12% of AI-era dollars, compared with 4% before. Without them, Core AI's growth drops from 21% to 3% a year.</p></div>
+    <div class="finding"><h4>Bigger checks, later stages</h4><p>The typical round is about four times larger than a decade earlier, even after inflation, and Series C and later rounds take 57% of labeled AI-era dollars.</p></div>
+    <div class="finding"><h4>Applied AI gets a small slice</h4><p>Among AI startups, those applying AI to health, finance, consumer and climate each receive under 8% of the money. This describes AI funding only; our data cannot say whether these industries lost money overall.</p></div>
+    <div class="finding"><h4>The US leads; the runners-up changed</h4><p>The US holds about two-thirds of funding in both periods. The UK, Canada, Israel and France each rank above China in the AI sample.</p></div>
   </div>
   <div class="prose">
     <h3>Limitations and future work</h3>
     <ul>
-      <li><strong>Close the gap.</strong> Our datasets skip 2015–2020. A single consistent source spanning 2005–2025 would let us measure change directly instead of comparing two snapshots.</li>
-      <li><strong>Compare like with like.</strong> The recent dataset only covers AI startups. Adding non-AI rounds from 2021–2025 would show how large AI's share of <em>all</em> venture capital has become, which is the comparison the OECD reports make.</li>
-      <li><strong>Adjust for inflation and sampling.</strong> Converting to constant dollars and using the full AI dataset instead of a 5,000-round sample would make the dollar totals more reliable.</li>
+      <li><strong>Compare like with like.</strong> The recent dataset covers AI startups only. Adding non-AI rounds from 2021–2025 would show how large AI's share of <em>all</em> venture capital has become, which is the question the OECD reports answer.</li>
+      <li><strong>Close the gap.</strong> Our datasets skip 2015–2020. A single consistent source spanning 2005–2025 would let us measure change year by year instead of comparing two snapshots.</li>
+      <li><strong>Use the full AI dataset.</strong> We work with a 5,000-round sample whose sampling method is not documented, so growth rates within the AI era carry extra uncertainty.</li>
       <li><strong>Follow the investors.</strong> The AI dataset includes lead investors and investor counts. A network or Sankey view (suggested by several peer reviewers) could show which firms drive the concentration in core AI.</li>
     </ul>
   </div>
@@ -293,7 +325,8 @@
       <li>Tricot, R. (2021). Venture capital investments in artificial intelligence: Analysing trends in VC in AI companies from 2012 through 2020. <em>OECD Digital Economy Papers</em>, No. 319. <a href="https://doi.org/10.1787/f97beae7-en">doi.org/10.1787/f97beae7-en</a></li>
       <li>OECD (2026). <em>Venture capital investments in artificial intelligence through 2025.</em> <a href="https://www.oecd.org/en/publications/venture-capital-investments-in-artificial-intelligence-through-2025_a13752f5-en/full-report.html">oecd.org full report</a></li>
       <li>Crunchbase 2015 funding-round export, via <a href="https://github.com/notpeter/crunchbase-data">github.com/notpeter/crunchbase-data</a>.</li>
-      <li>AI startup funding sample, 2021–2026: round-level records with company profiles from <a href="https://fliarbi.com">Fliar BI</a> and linked news coverage.</li>
+      <li>AI startup funding sample: round-level records with company profiles from <a href="https://fliarbi.com">Fliar BI</a> and linked news coverage. The file runs from January 2021 to June 2026; we use the full years 2021–2025.</li>
+      <li>U.S. Bureau of Labor Statistics. Consumer Price Index for All Urban Consumers (CPI-U), series CUUR0000SA0. <a href="https://data.bls.gov/timeseries/CUUR0000SA0">data.bls.gov/timeseries/CUUR0000SA0</a></li>
     </ol>
     <p>Code, data and notebooks: <a href="https://github.com/averreault/ds4200_vc">github.com/averreault/ds4200_vc</a>.
       Visualizations 1, 2, 4, 5 and 6 were built with Altair (Vega-Lite); Visualization 3 was built with D3.</p>

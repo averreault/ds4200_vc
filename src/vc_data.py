@@ -21,6 +21,15 @@ ERAS = [ERA_OLD, ERA_NEW]
 ERA_LABELS = {ERA_OLD: "2005–2014 · all startups (Crunchbase)",
               ERA_NEW: "2021–2025 · AI startups"}
 
+# ---- Inflation: convert every amount to constant 2025 US dollars -----------
+# BLS CPI-U, all items, U.S. city average, not seasonally adjusted (series CUUR0000SA0),
+# annual average = mean of the two published half-year averages
+# (2025's October value was never published, so its annual figure uses the half-year averages).
+CPI_U = {2005: 195.3, 2006: 201.6, 2007: 207.343, 2008: 215.303, 2009: 214.537, 2010: 218.056,
+         2011: 224.939, 2012: 229.594, 2013: 232.957, 2014: 236.736,
+         2021: 270.970, 2022: 292.655, 2023: 304.702, 2024: 313.689, 2025: 322.115}
+BASE_YEAR = 2025
+
 MEGA_ROUND_USD = 1e9
 MIN_VALID_AMOUNT = 10_000
 MAX_VALID_AMOUNT = 1e10   # e.g. Freescale's $17.6B 2006 buyout is not a venture round
@@ -239,8 +248,11 @@ def _finish(df):
     df = df[~(df["amount_usd"] >= MAX_VALID_AMOUNT)].copy()
     df.loc[df["amount_usd"] < MIN_VALID_AMOUNT, "amount_usd"] = np.nan
     df["has_amount"] = df["amount_usd"].notna()
+    # thresholds and the mega-round flag use the amount as announced (nominal)
     df["is_mega"] = df["amount_usd"] >= MEGA_ROUND_USD
     df["year"] = df["year"].astype(int)
+    df["amount_nominal_usd"] = df["amount_usd"]
+    df["amount_usd"] = df["amount_usd"] * df["year"].map(lambda y: CPI_U[BASE_YEAR] / CPI_U[y])
     return df.reset_index(drop=True)
 
 
